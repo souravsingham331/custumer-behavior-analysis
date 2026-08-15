@@ -9,6 +9,9 @@
 [![Scikit-Learn](https://img.shields.io/badge/Scikit--Learn-1.4+-F7931E?style=for-the-badge&logo=scikit-learn&logoColor=white)](https://scikit-learn.org)
 [![Docker](https://img.shields.io/badge/Docker-Enabled-2496ED?style=for-the-badge&logo=docker&logoColor=white)](https://docker.com)
 
+[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/souravsingham331/custumer-behavior-analysis)
+[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fsouravsingham331%2Fcustumer-behavior-analysis%2Ftree%2Fmain%2Ffrontend)
+
 A production-grade, full-stack **Customer Behavior Analytics Platform** designed for high-growth e-commerce and SaaS enterprises. It blends behavioral statistics, automated RFM segmentation, machine learning churn prediction, predictive customer lifetime value (CLV), cohort retention matrices, customer journey funnel analysis, and market basket association rules into an executive-ready SaaS dashboard.
 
 ---
