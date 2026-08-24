@@ -2,6 +2,7 @@ import express from 'express';
 import cors from 'cors';
 import dotenv from 'dotenv';
 import path from 'path';
+import fs from 'fs';
 import { fileURLToPath } from 'url';
 
 import db from './config/db.js';
@@ -49,6 +50,17 @@ app.use('/api/recommendations', recommendationRoutes);
 app.use('/api/admin', adminRoutes);
 app.use('/api/ai', aiRoutes);
 
+// Serve Frontend Static Build in Production (e.g. Render / Cloud)
+const frontendDist = path.resolve(__dirname, '../../frontend/dist');
+if (fs.existsSync(frontendDist)) {
+  console.log(`Serving static frontend build from ${frontendDist}`);
+  app.use(express.static(frontendDist));
+  app.get('*', (req, res, next) => {
+    if (req.path.startsWith('/api')) return next();
+    res.sendFile(path.join(frontendDist, 'index.html'));
+  });
+}
+
 // Global Error Handler
 app.use((err, req, res, next) => {
   console.error('Unhandled Server Error:', err);
@@ -67,7 +79,7 @@ if (db.table('products').count() === 0) {
 
 app.listen(PORT, () => {
   console.log(`====================================================`);
-  console.log(`  🚀 Backend Server running on http://localhost:${PORT}`);
+  console.log(`  🚀 Server running on port ${PORT}`);
   console.log(`  📊 Connected to JSON/SQLite Database Layer`);
   console.log(`====================================================`);
 });
