@@ -1,28 +1,18 @@
 # Dependencies
 node_modules/
-.pnp
-.pnp.js
-venv/
-env/
 __pycache__/
 *.pyc
 *.pyo
 *.pyd
 .Python
+env/
+venv/
+.venv/
 
-# Next.js build
-.next/
-out/
-build/
+# Build outputs
 dist/
-
-# SQLite databases & temp files
-*.db
-*.sqlite
-*.sqlite3
-test_*.db
-analytics.db
-test_analytics.db
+build/
+*.egg-info/
 
 # Environment variables
 .env
@@ -31,19 +21,16 @@ test_analytics.db
 .env.test.local
 .env.production.local
 
-# Testing & Cache
-.pytest_cache/
-.coverage
-htmlcov/
-coverage/
+# Logs and databases
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+backend/data/database.json
 
-# OS Files
+# IDE & OS files
+.vscode/
+.idea/
 .DS_Store
 Thumbs.db
-Desktop.ini
-
-# IDEs
-.idea/
-.vscode/
-*.swp
-*.swo
