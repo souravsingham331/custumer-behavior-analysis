@@ -10,7 +10,13 @@ import sys
 import os
 import subprocess
 import time
-import signal
+
+# Ensure UTF-8 output encoding on Windows
+if sys.platform == "win32":
+    try:
+        sys.stdout.reconfigure(encoding="utf-8")
+    except Exception:
+        pass
 
 def main():
     root_dir = os.path.dirname(os.path.abspath(__file__))
@@ -19,7 +25,7 @@ def main():
     frontend_dir = os.path.join(root_dir, "frontend")
 
     print("=" * 65)
-    print("  🚀 NexusAI Customer Analytics & Recommendation Engine")
+    print("  [*] NexusAI Customer Analytics & Recommendation Engine")
     print("=" * 65)
     print(f" Root Directory: {root_dir}\n")
 
@@ -48,13 +54,13 @@ def main():
         processes.append(("React Frontend", frontend_proc))
 
         print("\n" + "=" * 65)
-        print("  ✓ All services launched successfully!")
-        print("  🌐 Frontend Storefront: http://localhost:3000")
-        print("  📊 Admin Intelligence:  http://localhost:3000/admin/dashboard")
-        print("  🔌 Backend REST API:    http://localhost:5000/api")
-        print("  🧠 Python ML Service:   http://127.0.0.1:8001/docs")
+        print("  [+] All services launched successfully!")
+        print("  [>] Frontend Storefront: http://localhost:3000")
+        print("  [>] Admin Intelligence:  http://localhost:3000/admin/dashboard")
+        print("  [>] Backend REST API:    http://localhost:5000/api")
+        print("  [>] Python ML Service:   http://127.0.0.1:8001/docs")
         print("=" * 65)
-        print("  Press Ctrl+C to stop all servers gracefully.\n")
+        print("  Press Ctrl+C to stop all servers.\n")
 
         while True:
             time.sleep(1)
